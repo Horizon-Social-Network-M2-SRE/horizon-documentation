@@ -1,0 +1,70 @@
+# Sprint 1 demo script (Milestone 2, Wednesday 2 December 2026)
+
+About 7 minutes. Rehearsal on Monday 1 December: the script must work end to end on Docker Compose, with the
+Wi-Fi of the room switched off (everything runs locally).
+
+## Before the demo (10 minutes earlier)
+
+```bash
+cd horizon-infrastructure
+COMPOSE_PROFILES=web bash scripts/stack.sh up-local   # builds api and web from ../horizon-backend and ../horizon-web
+bash scripts/stack.sh test                             # 9 smoke tests must pass
+```
+
+- Repositories side by side (`horizon-backend`, `horizon-web`, `horizon-infrastructure`), all on `main`, pulled.
+- Open in tabs: http://localhost:8080 (change the port if `GATEWAY_PORT` is set in `.env`), the GitHub Project board,
+  a green Actions run, the `/api/docs` page.
+- Have a terminal ready in `horizon-infrastructure`, and a second one for the `curl` commands.
+
+## Steps
+
+| # | Say / show | Command or page | Expected |
+| --- | --- | --- | --- |
+| 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers healthy: gateway, web, api, mongo, redis |
+| 2 | Smoke tests through the gateway | `bash scripts/stack.sh test` | "All smoke tests passed" |
+| 3 | The web app, mobile first | http://localhost:8080 | Redirects to the sign-in page; show the register page and the three user types |
+| 4 | Register | Register page, or the fallback below | Account created |
+| 5 | Sign in from the browser | Sign-in page | Lands on the authenticated layout |
+| 6 | Same flow at the API level: login, refresh, logout | `curl` commands below | Access token in the body, refresh token only as an httpOnly cookie, old refresh token rejected after use |
+| 7 | The API contract | http://localhost:8080/api/docs | Swagger UI behind `/api`, Authorize works |
+| 8 | The pipeline | Green run of the shared workflow, required checks on `main` | `ci / lint`, `ci / test`, `ci / secrets`, `ci / image`, `container` |
+| 9 | How we worked | GitHub Project board, one merged PR with its cross-layer review | Reviews outside each layer |
+
+## API commands (step 6)
+
+```bash
+BASE=http://localhost:8080/api
+curl -s -i -X POST $BASE/auth/login -d 'username=demo@horizon.test&password=Demo-pass-123' -c jar.txt | head -20
+cp jar.txt old-jar.txt                                        # keep the first refresh token
+curl -s -X POST $BASE/auth/refresh -b jar.txt -c jar.txt      # new access token, rotated refresh cookie
+curl -s -o /dev/null -w '%{http_code}\n' -X POST $BASE/auth/refresh -b old-jar.txt   # expected 401: single-use token
+curl -s -i -X POST $BASE/auth/logout -b jar.txt
+```
+
+Check at the rehearsal that `curl` sends the `Secure` cookie to `http://localhost` (recent versions do). If not,
+show the same calls in the browser dev tools or in Swagger UI.
+
+## Fallback: register is not merged (backend#4 still answers 501)
+
+Create the demo user directly in MongoDB, hashed with the same argon2 function as login:
+
+```bash
+cd horizon-infrastructure
+HASH=$(docker compose exec -T api python -c "from app.auth.security import hash_password; print(hash_password('Demo-pass-123'))")
+docker compose exec -T mongo mongosh horizon --quiet --eval "db.users.insertOne({email:'demo@horizon.test', passwordHash:'$HASH', firstName:'Demo', lastName:'User', userType:'student', major:'Computer Science'})"
+```
+
+This fallback has not been run yet: test it at the rehearsal. Say it plainly in the demo: register is a stub in
+the contract (S1-07), and the account is created by hand.
+If the web sign-in is not wired to the API yet (web#11), do steps 5 and 6 with `curl` and show the pages as screenshots.
+
+## If something breaks
+
+| Problem | Fix |
+| --- | --- |
+| Port 8080 already used | Set `GATEWAY_PORT=8088` in `.env`, then `bash scripts/stack.sh down` and `up-local` |
+| `make up` gets a 403 from GHCR | Use `up-local` (images are built locally) |
+| A container is unhealthy | `bash scripts/stack.sh logs`, then `down` and `up-local` again |
+| Everything fails | Show the recorded rehearsal and the CI screenshots |
+
+Record the rehearsal on Monday (screen recording): it is the last fallback.
