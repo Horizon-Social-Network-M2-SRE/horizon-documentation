@@ -1,7 +1,8 @@
 # Sprint 1 demo script (Milestone 2, Wednesday 2 December 2026)
 
-About 7 minutes. Rehearsal on Monday 1 December: the script must work end to end on Docker Compose, with the
-Wi-Fi of the room switched off (everything runs locally).
+About 7 minutes. Rehearsal on Tuesday 1 December: the script must work end to end on Docker Compose, with the
+Wi-Fi of the room switched off. Build the images once with the network on (`up-local` downloads pip and npm
+packages), and switch the Wi-Fi off only after the stack has started.
 
 ## Before the demo (10 minutes earlier)
 
@@ -20,7 +21,7 @@ bash scripts/stack.sh test                             # 9 smoke tests must pass
 
 | # | Say / show | Command or page | Expected |
 | --- | --- | --- | --- |
-| 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers healthy: gateway, web, api, mongo, redis |
+| 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers: gateway, api, mongo and redis `healthy`, web `Up` (it has no healthcheck) |
 | 2 | Smoke tests through the gateway | `bash scripts/stack.sh test` | "All smoke tests passed" |
 | 3 | The web app, mobile first | http://localhost:8080 | Redirects to the sign-in page; show the register page and the three user types |
 | 4 | Register | Register page, or the fallback below | Account created |
@@ -44,7 +45,9 @@ curl -s -i -X POST $BASE/auth/logout -b jar.txt
 Check at the rehearsal that `curl` sends the `Secure` cookie to `http://localhost` (recent versions do). If not,
 show the same calls in the browser dev tools or in Swagger UI.
 
-## Fallback: register is not merged (backend#4 still answers 501)
+## Fallback: register is not merged (backend#16 implements it, stacked on #15)
+
+If backend#15 and #16 are merged before the rehearsal, step 4 uses the register page and this fallback is only a backup.
 
 Create the demo user directly in MongoDB, hashed with the same argon2 function as login:
 
@@ -67,4 +70,4 @@ If the web sign-in is not wired to the API yet (web#11), do steps 5 and 6 with `
 | A container is unhealthy | `bash scripts/stack.sh logs`, then `down` and `up-local` again |
 | Everything fails | Show the recorded rehearsal and the CI screenshots |
 
-Record the rehearsal on Monday (screen recording): it is the last fallback.
+Record the rehearsal on Tuesday (screen recording): it is the last fallback.

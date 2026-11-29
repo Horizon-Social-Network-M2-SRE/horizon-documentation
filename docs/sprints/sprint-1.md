@@ -65,12 +65,12 @@ The OpenAPI stubs (S1-06) are merged before the web app needs them.
 | 1 | Sat 21 Nov 2026 | Sprint planning (1 hour) | This file, issues assigned, board in Ready |
 | Daily | | Asynchronous stand-up in Discord | Yesterday, today, blockers |
 | Weekly | | Check-in (15 minutes) | Board review, contributor activity per member and per repository |
-| 6 | Sun 29 Nov | Scope freeze | No new stories; cut or carry over |
-| 8 | Tue 1 Dec | Scripted demo rehearsal | Demo script works end to end on Compose |
-| 10 | Wed 2 Dec | Sprint review = Milestone 2 presentation, then retrospective | Review notes, 2-3 actions that become S2 stories |
+| 9 | Sun 29 Nov | Scope freeze | No new stories; cut or carry over |
+| 11 | Tue 1 Dec | Scripted demo rehearsal | Demo script works end to end on Compose |
+| 12 | Wed 2 Dec | Sprint review = Milestone 2 presentation, then retrospective | Review notes, 2-3 actions that become S2 stories |
 
 The Milestone 2 presentation is on **Wednesday 2 December 2026**. The scope freeze and the rehearsal were
-moved to fit that date (they were counted from day 1, which was before the professor confirmed it).
+moved to fit that date: planned as days 6 and 8, they now fall on days 9 and 11 of the calendar.
 
 Progress is measured as stories done against stories planned (no story points).
 
@@ -78,7 +78,8 @@ Progress is measured as stories done against stories planned (no story points).
 
 1. Sprint goal and whether it was met
 2. Stories planned against done
-3. Live demo: register, sign in, sign out from the browser against the containerised backend
+3. Live demo: register, sign in, sign out from the browser against the containerised backend (if register or the
+   web sign-in wiring, S1-10b, is not merged yet: the demo script has a fallback)
 4. Engineering practice: organisation, rulesets, CI, commit history per member and per repository
 5. Challenges, with links to ADRs (Floci EKS, Istio)
 6. Next sprint (S2: profiles and connections)
