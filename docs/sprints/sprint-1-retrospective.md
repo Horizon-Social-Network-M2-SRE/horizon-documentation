@@ -3,14 +3,14 @@
 Draft written by the scrum master from the GitHub history. The team confirms, corrects and adds items during
 the retrospective after the Milestone 2 presentation. Two or three actions become Sprint 2 stories.
 
-## Numbers (28 November 2026)
+## Numbers (29 November 2026)
 
 - Stories planned and done: see the live GitHub Project (Sprint = S1). Done at the time of writing: S1-01, S1-02,
   S1-03, S1-04, S1-08, S1-09, S1-10, S1-11 and S1-05 (web). Open: S1-05 (backend), S1-06 (typed client), S1-07
   (register), S1-10b (sign-in wiring).
 - Commits on `main` per member: Kais 51, Bougui 23, Firas 13, Bouchiba 13, Nesrine 8.
-- Pull requests opened or merged: Kais 11, Bougui 3, Bouchiba 3, Nesrine 2, Firas 0 (his 13 commits went into the shared
-  backend pull requests; his first own pull requests came late in the sprint).
+- Pull requests opened or merged: Kais 11, Bougui 3, Bouchiba 3, Nesrine 2, Firas 2 (his 13 earlier commits went into the shared
+  backend pull requests; his own pull requests, #14 and #15, came on 29 November).
 - Reviews on other members' pull requests: Nesrine 9, Kais 8, Firas 3, Bougui 1, Bouchiba 0.
 
 ## What went well
