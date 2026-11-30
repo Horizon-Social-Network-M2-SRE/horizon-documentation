@@ -23,7 +23,7 @@ bash scripts/stack.sh test                             # 9 smoke tests must pass
 | --- | --- | --- | --- |
 | 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers, all `healthy`: gateway, web, api, mongo, redis |
 | 2 | Smoke tests through the gateway | `bash scripts/stack.sh test` | "All smoke tests passed" |
-| 3 | The web app, mobile first | http://localhost:8080 | Redirects to the sign-in page; show the register page and the three user types |
+| 3 | The web app, mobile first | http://localhost:8080 | The landing page of the new Horizon design (web#19), then Join or Create an account; show the register page with the three roles |
 | 4 | Register | Register page, or the fallback below | Account created |
 | 5 | Sign in from the browser | Sign-in page | Lands on the authenticated layout |
 | 6 | Same flow at the API level: login, refresh, logout | `curl` commands below | Access token in the body, refresh token only as an httpOnly cookie, old refresh token rejected after use |
@@ -89,6 +89,8 @@ Record the rehearsal on Tuesday (screen recording): it is the last fallback.
 | `/api/docs` and `/api/openapi.json` | 200 |
 | MongoDB | `users` has the `email_unique` index; documents have no plain password |
 | Fallback user created in MongoDB | login 200 |
+
+Rehearsal 2, 30 November, after web#19 (new design) and infrastructure#9: `up-local` and `stack.sh test` pass, 9 smoke tests including "web serves the landing page" (`/` answers 200 with the landing page, no longer a redirect). The earlier screenshots show the old design.
 
 `curl` sends the `Secure` cookie to `http://localhost` without any option. Not yet done: the same run with
 the Wi-Fi off, and the screen recording.
