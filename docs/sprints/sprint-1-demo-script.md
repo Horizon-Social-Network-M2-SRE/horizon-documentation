@@ -109,4 +109,4 @@ the Wi-Fi off, and the screen recording.
 | Logout, then refresh | 204, then 401 |
 | `/api/docs` | 200 |
 
-Not done by script: the same steps clicked in the browser (landing, Join as Teacher, register, feed, reload of `/feed`, Sign out, sign in), because the browser extension was not connected: to do by hand before the final rehearsal, with the screen recording.
+Browser run (Chrome, 1440 px, with the browser extension): landing page, Join as Teacher, the register page opens with Teacher selected and no Google button, account created and signed in automatically on /feed (header with the logo and Sign out), reload of /feed keeps the session, Sign out goes to /login ("Welcome back." not clipped) and /feed then redirects to /login, sign-in with the same account lands on /feed. Screenshots: screenshots/new-design (57 to 60). Still to do: the screen recording and the phone width.
