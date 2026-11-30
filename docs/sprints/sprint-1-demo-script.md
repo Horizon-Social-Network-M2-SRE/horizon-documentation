@@ -45,9 +45,9 @@ curl -s -i -X POST $BASE/auth/logout -b jar.txt
 Check at the rehearsal that `curl` sends the `Secure` cookie to `http://localhost` (recent versions do). If not,
 show the same calls in the browser dev tools or in Swagger UI.
 
-## Fallback: register is not merged (backend#16 implements it, stacked on #15)
+## Fallback: if register fails during the demo
 
-If backend#15 and #16 are merged before the rehearsal, step 4 uses the register page and this fallback is only a backup.
+Register and the web sign-in are merged (backend#16, web#17): step 4 uses the register page. This fallback is only a backup.
 
 Create the demo user directly in MongoDB, hashed with the same argon2 function as login:
 
@@ -57,9 +57,9 @@ HASH=$(docker compose exec -T api python -c "from app.auth.security import hash_
 docker compose exec -T mongo mongosh horizon --quiet --eval "db.users.insertOne({email:'demo@horizon.test', passwordHash:'$HASH', firstName:'Demo', lastName:'User', userType:'student', major:'Computer Science'})"
 ```
 
-This fallback was run on 30 November (the user logs in, 200). Say it plainly in the demo: register is only a stub in
-the contract (S1-07), and the account is created by hand.
-If the web sign-in is not wired to the API yet (web#11), do steps 5 and 6 with `curl` and show the pages as screenshots.
+This fallback was run on 30 November (the user logs in, 200). If it is ever used, say it plainly: the account was
+created by hand because register did not work. If the web pages fail, do steps 4 to 6 with the `curl` commands above
+and show the screenshots of the pages.
 
 ## If something breaks
 
