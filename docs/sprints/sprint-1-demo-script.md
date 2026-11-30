@@ -35,7 +35,7 @@ bash scripts/stack.sh test                             # 9 smoke tests must pass
 
 ```bash
 BASE=http://localhost:8080/api
-curl -s -i -X POST $BASE/auth/login -d 'username=demo@horizon.test&password=Demo-pass-123' -c jar.txt | head -20
+curl -s -i -X POST $BASE/auth/login -d 'username=demo@horizon.example&password=Demo-pass-123' -c jar.txt | head -20
 cp jar.txt old-jar.txt                                        # keep the first refresh token
 curl -s -X POST $BASE/auth/refresh -b jar.txt -c jar.txt      # new access token, rotated refresh cookie
 curl -s -o /dev/null -w '%{http_code}\n' -X POST $BASE/auth/refresh -b old-jar.txt   # expected 401: single-use token
@@ -54,7 +54,7 @@ Create the demo user directly in MongoDB, hashed with the same argon2 function a
 ```bash
 cd horizon-infrastructure
 HASH=$(docker compose exec -T api python -c "from app.auth.security import hash_password; print(hash_password('Demo-pass-123'))")
-docker compose exec -T mongo mongosh horizon --quiet --eval "db.users.insertOne({email:'demo@horizon.test', passwordHash:'$HASH', firstName:'Demo', lastName:'User', userType:'student', major:'Computer Science'})"
+docker compose exec -T mongo mongosh horizon --quiet --eval "db.users.insertOne({email:'demo@horizon.example', passwordHash:'$HASH', firstName:'Demo', lastName:'User', userType:'student', major:'Computer Science'})"
 ```
 
 This fallback was run on 30 November (the user logs in, 200). If it is ever used, say it plainly: the account was
