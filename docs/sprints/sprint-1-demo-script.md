@@ -21,7 +21,7 @@ bash scripts/stack.sh test                             # 9 smoke tests must pass
 
 | # | Say / show | Command or page | Expected |
 | --- | --- | --- | --- |
-| 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers: gateway, api, mongo and redis `healthy`, web `Up` (it has no healthcheck) |
+| 1 | One command starts the whole stack behind a gateway | `bash scripts/stack.sh ps` | 5 containers, all `healthy`: gateway, web, api, mongo, redis |
 | 2 | Smoke tests through the gateway | `bash scripts/stack.sh test` | "All smoke tests passed" |
 | 3 | The web app, mobile first | http://localhost:8080 | Redirects to the sign-in page; show the register page and the three user types |
 | 4 | Register | Register page, or the fallback below | Account created |
@@ -57,7 +57,7 @@ HASH=$(docker compose exec -T api python -c "from app.auth.security import hash_
 docker compose exec -T mongo mongosh horizon --quiet --eval "db.users.insertOne({email:'demo@horizon.test', passwordHash:'$HASH', firstName:'Demo', lastName:'User', userType:'student', major:'Computer Science'})"
 ```
 
-This fallback has not been run yet: test it at the rehearsal. Say it plainly in the demo: register is a stub in
+This fallback was run on 30 November (the user logs in, 200). Say it plainly in the demo: register is only a stub in
 the contract (S1-07), and the account is created by hand.
 If the web sign-in is not wired to the API yet (web#11), do steps 5 and 6 with `curl` and show the pages as screenshots.
 
@@ -71,3 +71,24 @@ If the web sign-in is not wired to the API yet (web#11), do steps 5 and 6 with `
 | Everything fails | Show the recorded rehearsal and the CI screenshots |
 
 Record the rehearsal on Tuesday (screen recording): it is the last fallback.
+
+## Rehearsal log
+
+**Rehearsal 1, Sunday 30 November 2026** (Windows, Docker Desktop, `COMPOSE_PROFILES=web`, gateway on port 8088,
+`main` of the three repositories after backend#16 and web#17).
+
+| Step | Result |
+| --- | --- |
+| `up-local` then `ps` | 5 containers `healthy` |
+| `stack.sh test` | 9 smoke tests passed |
+| Register (API) | 201 with `UserMe` (no password, no hash); same email in capitals: 409 |
+| Register from the web page (teacher with a speciality) | account created, signed in automatically, lands on `/feed` |
+| Login | 200, refresh token only as a cookie: `HttpOnly; Secure; SameSite=strict; Path=/api/auth` |
+| Refresh | 200; the old refresh token is then refused with 401 |
+| Logout | 204; the Sign out button of the web app goes back to `/login` |
+| `/api/docs` and `/api/openapi.json` | 200 |
+| MongoDB | `users` has the `email_unique` index; documents have no plain password |
+| Fallback user created in MongoDB | login 200 |
+
+`curl` sends the `Secure` cookie to `http://localhost` without any option. Not yet done: the same run with
+the Wi-Fi off, and the screen recording.
