@@ -94,3 +94,19 @@ Rehearsal 2, 30 November, after web#19 (new design) and infrastructure#9: `up-lo
 
 `curl` sends the `Secure` cookie to `http://localhost` without any option. Not yet done: the same run with
 the Wi-Fi off, and the screen recording.
+
+**Rehearsal 3, Monday 30 November 2026** (after web#19, #21, #23, #25, backend#18 and infrastructure#11: new design, header with a real Sign out, session restore, Google sign-in code, `main` of the three repositories, stack rebuilt from scratch).
+
+| Step | Result |
+| --- | --- |
+| `up-local` then `ps` | 5 containers `healthy` |
+| `stack.sh test` | 9 smoke tests passed |
+| Pages `/`, `/login`, `/register`, `/feed` | 200; the landing page has "Meet your campus" and "Join Horizon" |
+| Google sign-in off (no client configured) | `GET /api/auth/google` returns `{"enabled": false}` (the button is hidden); `/api/auth/google/start` redirects to `/login?error=google_unavailable` |
+| Register teacher (API) and the same email in capitals | 201, then 409 |
+| Login | 200, refresh cookie `HttpOnly; Secure; SameSite=strict; Path=/api/auth` |
+| Refresh with the cookie only (what the session gate does after a reload) | 200; the old refresh token then gets 401 |
+| Logout, then refresh | 204, then 401 |
+| `/api/docs` | 200 |
+
+Not done by script: the same steps clicked in the browser (landing, Join as Teacher, register, feed, reload of `/feed`, Sign out, sign in), because the browser extension was not connected: to do by hand before the final rehearsal, with the screen recording.
