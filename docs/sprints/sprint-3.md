@@ -32,8 +32,8 @@ Snapshot of the GitHub issues labelled `sprint-3` on 2026-12-23. Live status is 
 | S3-07 | Posts carry the author's name and avatar; typed 422 | backend, web | Firas | Done |
 | S3-08 | Web: live update over WebSocket, catch-up, polling fallback | horizon-web | Kais | Done |
 | S3-10 | Rate limiting on auth and post endpoints | horizon-backend | Kais | In review (backend#67, approved by Nesrine) |
-| S3-11 | Check the SLO specs with Sloth | horizon-infrastructure | Nesrine | Ready (infrastructure#24) |
-| S3-12 | `FORWARDED_ALLOW_IPS` for the Kubernetes api | horizon-infrastructure | Nesrine | Ready (infrastructure#25) |
+| S3-11 | Check the SLO specs with Sloth | horizon-infrastructure | Nesrine | In review (issue infrastructure#24, PR infrastructure#26) |
+| S3-12 | `FORWARDED_ALLOW_IPS` for the Kubernetes api | horizon-infrastructure | Nesrine | In review (issue infrastructure#25, PR infrastructure#27) |
 | S3-13 | Rate limit: do successful logins count? | horizon-backend | Nesrine | Ready (backend#69) |
 | S3-14 | Rehearse the Sprint 3 demo | horizon-documentation | Nesrine | Ready (documentation#12) |
 
