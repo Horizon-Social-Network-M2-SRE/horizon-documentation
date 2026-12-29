@@ -37,6 +37,9 @@ bash scripts/stack.sh test            # smoke tests must pass
 | 7 | The SLO | `slo/feed.yml`, `feed-freshness` | 99 % of deliveries under 2 s |
 | 8 | Protection (last step) | Send many logins quickly (see below) | `401`s, then `429` with a `Retry-After` header |
 
+Likes and comments are not live: a live catch-up reads only newer posts, so a like made by Ada on a post
+already on Alan's screen shows up after Alan reads the feed again (reload, or coming back to the window).
+
 ## Rate limit (step 8)
 
 ```bash
@@ -64,14 +67,20 @@ default limits (the measure override `compose/measure.yml` lifts them).
 
 ## Rehearsal log
 
-**2026-12-24, Nesrine** (backend `main` with backend#67 and #68, infrastructure `main` with
-infrastructure#23, worker in Celery mode, Python 3.12). From her review comments on those pull requests:
+### 2026-12-24, Nesrine (local stack: web main, backend main + #67 + #68, infrastructure main + #23, worker in celery mode)
 
-- Measure: 600 of 600 deliveries; client side p50 0.010 s, p95 0.014 s, max 0.058 s; server side p95
-  0.049 s, 100 % within 2 s.
-- Live feed covered in the rehearsal (web#69).
-- Rate limit: 10 x `401`, then `429` with `Retry-After: 60`. On the first run the burst was split over two
-  windows and never reached `429`.
-- The measure failed on Python 3.10: it needs 3.11 or later.
+| Step | Result |
+| --- | --- |
+| 1-3 | OK. Ada's post appeared in Alan's window without a reload, twice, within about 2 s. |
+| 4 | OK. Gateway stopped for about 1 min, Ada posted straight to the api meanwhile, gateway started again: Alan's window (never reloaded) showed the missed post once, no duplicates. Catch-up time not measured. For the live demo use DevTools "Offline" on Alan's window only. |
+| 5 | OK. Max 0.235 s on 2 posts; `measure-delivery.sh` (step 6) gives a steadier number. |
+| 6 | OK. 600 / 600 deliveries, server p95 0.049 s, 100 % within 2 s, against the 99 % objective of the `feed-freshness` SLO. Needs Python 3.11 or later and `pip install websockets`. |
+| 7 | `slo/feed.yml` holds `feed-freshness`: 99 % of posts reach each online reader in under 2 s. |
+| 8 | OK. 10 x 401, then 429 with `Retry-After: 60`. Start the loop at the beginning of a minute: a burst split over two 60 s windows gives only 401. |
 
-Not rehearsed since: the measure run before the demo, as described above.
+Notes: the real `/feed` page has no "live" badge (only the landing-page demo has one). Grafana opens
+without sign-in on purpose (anonymous Viewer in compose); its dashboard has no panel for
+`feed_delivery_seconds` yet. After step 6, recreate the api without `compose/measure.yml` so the default
+limits are back. Open item: the catch-up time after an outage (step 4) is not measured yet. Whoever
+rehearses next can time it with DevTools "Offline" on Alan's window, from going back online until the
+missed post appears.
