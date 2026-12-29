@@ -8,22 +8,22 @@ dashboard is live.
 
 ## Backlog
 
-From the project plan (v5), 40 points. State on 2026-12-29.
+From the project plan (v5). State on 2026-12-29.
 
-| ID | Story | Owner | Pts | Acceptance criteria | State |
-| --- | --- | --- | --- | --- | --- |
-| S4-01 | Like and unlike | Firas | 3 | Duplicate like impossible, counter consistent | backend#73, done |
-| S4-02 | Flat comments with count | Firas | 3 | Comments listed by date, count consistent | backend#73, done |
-| S4-03 | Share as a simple repost (`sharedFromPostId`) | Firas | 3 | Repost reaches connections' feeds | backend#76, done |
-| S4-04 | Web: like and comment UI | Nesrine | 5 | Works at desktop and phone width | web#70, web#71 in review |
-| S4-05 | Web: share UI and repost display | Kais | 3 | A repost shows its original author in the feed | web#72, web#73 in draft |
-| S4-06 | Helm chart: web, api, worker, MongoDB and Redis StatefulSets, Traefik Ingress | Bouchiba | 5 | `helm upgrade` deploys the whole system on minikube | infrastructure#28 |
-| S4-07 | Deploy to kind in CI from tagged images, with a sign-in and feed smoke test | Amine, Kais | 5 | Ephemeral cluster test job green | infrastructure#29; needs S4-06 |
-| S4-08 | Release flows: a release opens an image-tag pull request in infrastructure | Nesrine, Kais | 3 | A tagged release deploys to the demo cluster on merge | infrastructure#30; needs S4-06 |
-| S4-09 | kube-prometheus-stack and Grafana dashboards as code | Bouchiba, Amine | 5 | Service health dashboard provisioned from JSON | infrastructure#31 |
-| S4-10 | Probes, requests and limits, graceful shutdown for Uvicorn and Celery | Amine, Firas | 3 | No dropped requests on rollout | infrastructure#32 |
-| S4-11 | Rehearse the failure drill on kind: load plus pod kill | Bouchiba, Firas | 2 | Drill steps written down and run once | infrastructure#33 |
-| S4-12 | Istio service mesh: mTLS between web, api and worker (added to the plan, ADR 0002) | Bouchiba | - | mTLS STRICT, mesh metrics in Grafana | infrastructure#39, infrastructure#40 in review |
+| ID | Story | Owner | Acceptance criteria | State |
+| --- | --- | --- | --- | --- |
+| S4-01 | Like and unlike | Firas | Duplicate like impossible, counter consistent | backend#73, done |
+| S4-02 | Flat comments with count | Firas | Comments listed by date, count consistent | backend#73, done |
+| S4-03 | Share as a simple repost (`sharedFromPostId`) | Firas | Repost reaches connections' feeds | backend#76, done |
+| S4-04 | Web: like and comment UI | Nesrine | Works at desktop and phone width | web#70, web#71 in review |
+| S4-05 | Web: share UI and repost display | Kais | A repost shows its original author in the feed | web#72, web#73 in draft |
+| S4-06 | Helm chart: web, api, worker, MongoDB and Redis StatefulSets, Traefik Ingress | Bouchiba | `helm upgrade` deploys the whole system on minikube | infrastructure#28 |
+| S4-07 | Deploy to kind in CI from tagged images, with a sign-in and feed smoke test | Amine, Kais | Ephemeral cluster test job green | infrastructure#29; needs S4-06 |
+| S4-08 | Release flows: a release opens an image-tag pull request in infrastructure | Nesrine, Kais | A tagged release deploys to the demo cluster on merge | infrastructure#30; needs S4-06 |
+| S4-09 | kube-prometheus-stack and Grafana dashboards as code | Bouchiba, Amine | Service health dashboard provisioned from JSON | infrastructure#31 |
+| S4-10 | Probes, requests and limits, graceful shutdown for Uvicorn and Celery | Amine, Firas | No dropped requests on rollout | infrastructure#32 |
+| S4-11 | Rehearse the failure drill on kind: load plus pod kill | Bouchiba, Firas | Drill steps written down and run once | infrastructure#33 |
+| S4-12 | Istio service mesh: mTLS between web, api and worker (added to the plan, ADR 0002) | Bouchiba | mTLS STRICT, mesh metrics in Grafana | infrastructure#39, infrastructure#40 in review |
 
 ## Order
 
