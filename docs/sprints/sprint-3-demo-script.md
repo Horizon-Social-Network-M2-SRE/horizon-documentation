@@ -28,11 +28,11 @@ bash scripts/stack.sh test            # smoke tests must pass
 
 | # | Say / show | Command or page | Expected |
 | --- | --- | --- | --- |
-| 1 | Two connected users, each on the feed page | Both windows on `/feed` | Empty feed, a "live" state |
+| 1 | Two connected users, each on the feed page | Both windows on `/feed` | Empty feed; Alan's window will show the new post without a reload |
 | 2 | Ada publishes a post | Create-post form in Ada's window | The post appears at once for Ada |
 | 3 | It reaches Alan without a refresh | Alan's window | The post appears live, no reload |
 | 4 | Cut Alan's live link, Ada posts, Alan comes back | DevTools > Network > Offline in Alan's window only; Ada posts; Alan back online | Alan's window shows the missed post once, on reconnect (catch-up with `since`): nothing lost, no duplicate |
-| 5 | How long it took | Prometheus: `histogram_quantile(0.95, sum by (le) (rate(feed_delivery_seconds_bucket[5m])))` | Well under 2 s |
+| 5 | How long it took | Prometheus: `histogram_quantile(0.95, sum by (le) (rate(feed_delivery_seconds_bucket[5m])))`; Grafana panels "Delivered < 2 s" and "Post-to-feed delivery p95 against 2 s" | Well under 2 s |
 | 6 | Repeatable measure | Show the output saved before the demo: `tail -n 9 /tmp/measure-delivery.txt` (do not run the script now) | 600 of 600 deliveries, p95 reported |
 | 7 | The SLO | `slo/feed.yml`, `feed-freshness` | 99 % of deliveries under 2 s |
 | 8 | Protection (last step) | Send many logins quickly (see below) | `401`s, then `429` with a `Retry-After` header |
@@ -74,13 +74,15 @@ default limits (the measure override `compose/measure.yml` lifts them).
 | 1-3 | OK. Ada's post appeared in Alan's window without a reload, twice, within about 2 s. |
 | 4 | OK. Gateway stopped for about 1 min, Ada posted straight to the api meanwhile, gateway started again: Alan's window (never reloaded) showed the missed post once, no duplicates. Catch-up time not measured. For the live demo use DevTools "Offline" on Alan's window only. |
 | 5 | OK. Max 0.235 s on 2 posts; `measure-delivery.sh` (step 6) gives a steadier number. |
-| 6 | OK. 600 / 600 deliveries, server p95 0.049 s, 100 % within 2 s, against the 99 % objective of the `feed-freshness` SLO. Needs Python 3.11 or later and `pip install websockets`. |
+| 6 | OK. 600 / 600 deliveries, client side p50 0.010 s, p95 0.014 s, max 0.058 s, server p95 0.049 s, 100 % within 2 s, against the 99 % objective of the `feed-freshness` SLO. Needs Python 3.11 or later and `pip install websockets`. |
 | 7 | `slo/feed.yml` holds `feed-freshness`: 99 % of posts reach each online reader in under 2 s. |
 | 8 | OK. 10 x 401, then 429 with `Retry-After: 60`. Start the loop at the beginning of a minute: a burst split over two 60 s windows gives only 401. |
 
 Notes: the real `/feed` page has no "live" badge (only the landing-page demo has one). Grafana opens
-without sign-in on purpose (anonymous Viewer in compose); its dashboard has no panel for
-`feed_delivery_seconds` yet. After step 6, recreate the api without `compose/measure.yml` so the default
-limits are back. Open item: the catch-up time after an outage (step 4) is not measured yet. Whoever
-rehearses next can time it with DevTools "Offline" on Alan's window, from going back online until the
-missed post appears.
+without sign-in on purpose (anonymous Viewer in compose); since infrastructure#35 its dashboard has the
+panels "Delivered < 2 s" and "Post-to-feed delivery p95 against 2 s". `measure-delivery.sh` restores the
+default limits when it ends, also on a failure. Open item: the catch-up time after an outage (step 4) is
+not measured yet. Whoever rehearses next can time it with DevTools "Offline" on Alan's window, from going
+back online until the missed post appears.
+
+Not rehearsed since: the run is from 24 Dec; the scripts and the dashboard changed after it.
